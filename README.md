@@ -82,7 +82,13 @@ ai-visibility init
 ai-visibility check --config visibility.json --demo
 ```
 
-**2. Add your keys.** Set any you have; engines without a key are skipped.
+**2. Add your keys.** The easiest way is to save them once. They stay hidden while you paste, and then work in every terminal window:
+
+```bash
+ai-visibility setup
+```
+
+Or set them as environment variables. Engines without a key are skipped.
 
 ```bash
 export OPENAI_API_KEY=...        # ChatGPT

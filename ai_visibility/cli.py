@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import __version__, report
 from .analyze import Entity, Result, analyze, summarize
+from .keys import cmd_setup, load_saved_keys
 from .providers import Provider, ProviderError, set_demo_names
 
 DEFAULT_PROVIDERS = [
@@ -75,6 +76,7 @@ def cmd_init(args) -> int:
 
 
 def cmd_check(args) -> int:
+    load_saved_keys()
     cfg = load_config(args)
     brand = _entity(cfg["brand"])
     competitors = [_entity(c) for c in cfg["competitors"]]
@@ -97,7 +99,7 @@ def cmd_check(args) -> int:
                 ready.append(p)
         providers = ready
         if not providers:
-            print("No AI engines are set up. Add an API key (see README) or try --demo.", file=sys.stderr)
+            print("No AI engines are set up. Run `ai-visibility setup` to save an API key, or try --demo.", file=sys.stderr)
             return 2
 
     jobs = [(p, q, run) for run in range(1, args.runs + 1) for q in prompts for p in providers]
@@ -155,6 +157,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("setup", help="save your API keys once (hidden input)")
+    s.set_defaults(func=cmd_setup)
 
     i = sub.add_parser("init", help="create a starter config file")
     i.add_argument("-o", "--output", default="visibility.json")
