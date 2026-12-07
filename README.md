@@ -15,6 +15,12 @@ Free, open-source, and runs on your own API keys. No sign-up. By [The Review Mak
 
 [Online version](https://thereviewmakers.com/ai-visibility-checker/) · [Quick start](#quick-start) · [How scoring works](#how-scoring-works) · [Use in CI](#run-it-automatically-with-github-actions) · [FAQ](#faq) · [About](#about)
 
+<a href="https://www.youtube.com/watch?v=udYElQu6gj0" title="Watch the 90-second video">
+  <img src="https://img.youtube.com/vi/udYElQu6gj0/maxresdefault.jpg" alt="Video: Does ChatGPT recommend your business? Free AI Visibility Checker" width="720">
+</a>
+
+▶️ **[Watch the 90-second video](https://www.youtube.com/watch?v=udYElQu6gj0)**
+
 </div>
 
 ---
