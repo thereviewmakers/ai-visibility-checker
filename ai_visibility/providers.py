@@ -92,6 +92,16 @@ def _is_local(url: str) -> bool:
 # HTTP helper (stdlib only)
 # ---------------------------------------------------------------------------
 
+def _error_message(detail: str) -> str:
+    try:
+        err = json.loads(detail).get("error", {})
+        if isinstance(err, dict) and err.get("message"):
+            return str(err["message"])[:300]
+    except ValueError:
+        pass
+    return detail[:300]
+
+
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = 180, retries: int = 2) -> dict:
     body = json.dumps(payload).encode()
     hdrs = {"Content-Type": "application/json", "User-Agent": USER_AGENT, **headers}
@@ -101,12 +111,14 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int = 180, retri
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode())
         except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:300]
+            detail = e.read().decode(errors="replace")[:2000]
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(2 ** attempt * 2)
                 continue
-            if e.code in (401, 403) or "API_KEY_INVALID" in detail or "invalid_api_key" in detail:
+            if e.code == 401 or "API_KEY_INVALID" in detail or "invalid_api_key" in detail:
                 raise ProviderError("API key not valid - check the key you set (it may be a placeholder or have a typo)") from None
+            if e.code == 403:
+                raise ProviderError(f"access denied by the provider: {_error_message(detail)}") from None
             raise ProviderError(f"HTTP {e.code}: {detail}") from None
         except urllib.error.URLError as e:
             if attempt < retries:
