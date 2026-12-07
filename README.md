@@ -8,7 +8,7 @@ Free, open-source, and runs on your own API keys. No sign-up. By [The Review Mak
 
 [![CI](https://github.com/thereviewmakers/ai-visibility-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/thereviewmakers/ai-visibility-checker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 [Quick start](#quick-start) · [How scoring works](#how-scoring-works) · [Use in CI](#run-it-automatically-with-github-actions) · [FAQ](#faq) · [About](#about)
@@ -174,8 +174,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install "ai-visibility-checker[anthropic] @ git+https://github.com/thereviewmakers/ai-visibility-checker"
       - run: ai-visibility check -c visibility.json --runs 3 --md report.md --min-score 40
