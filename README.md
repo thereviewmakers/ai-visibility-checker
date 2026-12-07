@@ -189,7 +189,8 @@ The **visibility score** is the average across all answers. **Share of voice** i
 ## All options
 
 ```text
-ai-visibility check [-c CONFIG] [--brand NAME] [--domain DOMAIN]
+ai-visibility suggest URL [-o FILE] [--count N] [--city CITY] [--category WHAT]
+ai-visibility check [-c CONFIG] [--url URL] [--brand NAME] [--domain DOMAIN]
                     [--competitor NAME ...] [--prompt TEXT ...] [--only ENGINE ...]
                     [--runs N] [--concurrency N] [--demo]
                     [--markdown FILE] [--json FILE] [--csv FILE] [--min-score N]
