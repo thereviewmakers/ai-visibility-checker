@@ -11,7 +11,7 @@ from .analyze import Result, Summary
 
 # Change these two lines to your own repo and site before publishing.
 REPO_URL = "https://github.com/thereviewmakers/ai-visibility-checker"
-SITE_URL = "https://thereviewmakers.com"
+SITE_URL = "https://thereviewmakers.com/ai-visibility-checker/"
 
 
 def _bar(pct: float, width: int = 20) -> str:
@@ -95,7 +95,7 @@ def markdown(brand: str, s: Summary, results: list[Result]) -> str:
             if r.citations:
                 md.append("Sources: " + ", ".join(r.citations[:10]) + "\n")
         md.append("</details>\n")
-    md += ["---", f"Generated with [AI Visibility Checker]({REPO_URL}). Track this over time at [{SITE_URL.split('//')[-1]}]({SITE_URL}).", ""]
+    md += ["---", f"Generated with [AI Visibility Checker]({REPO_URL}). Check any brand free online at [thereviewmakers.com/ai-visibility-checker]({SITE_URL}).", ""]
     return "\n".join(md)
 
 

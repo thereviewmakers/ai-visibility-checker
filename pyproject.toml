@@ -23,7 +23,7 @@ classifiers = [
 anthropic = ["anthropic"]
 
 [project.urls]
-Homepage = "https://thereviewmakers.com"
+Homepage = "https://thereviewmakers.com/ai-visibility-checker/"
 Repository = "https://github.com/thereviewmakers/ai-visibility-checker"
 Issues = "https://github.com/thereviewmakers/ai-visibility-checker/issues"
 

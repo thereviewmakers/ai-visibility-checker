@@ -6,12 +6,14 @@
 
 Free, open-source, and runs on your own API keys. No sign-up. By [The Review Makers](https://thereviewmakers.com/).
 
+**Not a developer? [Use the free online AI Visibility Checker →](https://thereviewmakers.com/ai-visibility-checker/)**
+
 [![CI](https://github.com/thereviewmakers/ai-visibility-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/thereviewmakers/ai-visibility-checker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-[Quick start](#quick-start) · [How scoring works](#how-scoring-works) · [Use in CI](#run-it-automatically-with-github-actions) · [FAQ](#faq) · [About](#about)
+[Online version](https://thereviewmakers.com/ai-visibility-checker/) · [Quick start](#quick-start) · [How scoring works](#how-scoring-works) · [Use in CI](#run-it-automatically-with-github-actions) · [FAQ](#faq) · [About](#about)
 
 </div>
 
@@ -59,6 +61,8 @@ More people now ask an AI assistant instead of Google: *"What's the best CRM for
 - **Demo mode:** try it in 10 seconds with no API keys
 
 ## Quick start
+
+> Prefer not to install anything? Run a check in your browser with the **[free online version](https://thereviewmakers.com/ai-visibility-checker/)**.
 
 ```bash
 pip install "ai-visibility-checker[anthropic] @ git+https://github.com/thereviewmakers/ai-visibility-checker"
@@ -210,7 +214,7 @@ No. Your prompts go only to the AI providers you configure, using your own keys.
 
 AI Visibility Checker is built and maintained by **[The Review Makers](https://thereviewmakers.com/)**. We help businesses build trust, improve their online reputation, manage reviews and boost their digital visibility, including in AI search.
 
-Want help getting your brand recommended by AI assistants? **[Visit The Review Makers →](https://thereviewmakers.com/)**
+Want help getting your brand recommended by AI assistants? **[Try the free online checker →](https://thereviewmakers.com/ai-visibility-checker/)** · **[Visit The Review Makers →](https://thereviewmakers.com/)**
 
 ## Roadmap
 
