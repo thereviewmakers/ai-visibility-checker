@@ -12,6 +12,8 @@ from . import __version__, report
 from .analyze import Entity, Result, analyze, summarize
 from .keys import cmd_setup, load_saved_keys
 from .providers import Provider, ProviderError, set_demo_names
+from . import insights as insights_mod
+from .suggest import pick_provider, suggest_config
 
 DEFAULT_PROVIDERS = [
     {"name": "ChatGPT", "type": "openai", "model": "gpt-4.1-mini"},
@@ -36,6 +38,11 @@ STARTER_CONFIG = {
 }
 
 
+def _domain(url: str) -> str:
+    from .suggest import domain_of
+    return domain_of(url)
+
+
 def _entity(x) -> Entity:
     if isinstance(x, str):
         return Entity(name=x)
@@ -50,7 +57,8 @@ def load_config(args) -> dict:
             sys.exit(f"Config file not found: {path}. Create one with: ai-visibility init")
         cfg = json.loads(path.read_text(encoding="utf-8"))
     if args.brand:
-        cfg["brand"] = {"name": args.brand, "aliases": cfg.get("brand", {}).get("aliases", []), "domain": args.domain}
+        cfg["brand"] = {"name": args.brand, "aliases": cfg.get("brand", {}).get("aliases", []),
+                        "domain": args.domain or (_domain(args.url) if getattr(args, "url", None) else None)}
     elif args.domain and "brand" in cfg:
         cfg["brand"]["domain"] = args.domain
     if args.competitor:
@@ -59,9 +67,58 @@ def load_config(args) -> dict:
         cfg["prompts"] = args.prompt
     cfg.setdefault("competitors", [])
     cfg.setdefault("providers", DEFAULT_PROVIDERS)
+    if getattr(args, "url", None) and not cfg.get("prompts"):
+        cfg = _suggest_into(cfg, args)
     if "brand" not in cfg or not cfg.get("prompts"):
-        sys.exit("Need a brand and at least one prompt. Use --config, or --brand and --prompt. Try: ai-visibility init")
+        sys.exit("Need a brand and at least one prompt. Use --url, --config, or --brand and --prompt. Try: ai-visibility suggest yourbrand.com")
     return cfg
+
+
+def _suggest_into(cfg: dict, args) -> dict:
+    providers = [Provider(**p) for p in cfg.get("providers", DEFAULT_PROVIDERS)]
+    writer = None if getattr(args, "demo", False) else pick_provider(providers, getattr(args, "with_engine", None))
+    print(f"  Reading {args.url} and writing customer questions...", file=sys.stderr)
+    try:
+        sug, how = suggest_config(args.url, writer, count=args.count, city=args.city, category=args.category)
+    except ProviderError as e:
+        sys.exit(f"  {e}")
+    print(f"  Questions written by {how}:", file=sys.stderr)
+    for q in sug["prompts"]:
+        print(f"    - {q}", file=sys.stderr)
+    out = dict(cfg)
+    out.setdefault("brand", sug["brand"])
+    if not out.get("competitors"):
+        out["competitors"] = sug["competitors"]
+    out["prompts"] = sug["prompts"]
+    return out
+
+
+def cmd_suggest(args) -> int:
+    load_saved_keys()
+    path = Path(args.output)
+    if path.exists() and not args.force:
+        print(f"{path} already exists (use --force to overwrite).")
+        return 1
+    providers = [Provider(**p) for p in DEFAULT_PROVIDERS]
+    writer = None if args.demo else pick_provider(providers, args.with_engine)
+    if writer is None and not args.demo:
+        print("  No API key found, so simple templates will be used. Run `ai-visibility setup` for smarter questions.", file=sys.stderr)
+    try:
+        sug, how = suggest_config(args.url, writer, count=args.count, city=args.city, category=args.category)
+    except ProviderError as e:
+        print(f"  {e}", file=sys.stderr)
+        return 2
+    cfg = {"brand": sug["brand"], "competitors": sug["competitors"], "prompts": sug["prompts"], "providers": DEFAULT_PROVIDERS}
+    path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    print(f"\n  Brand: {sug['brand']['name']} ({sug['brand']['domain']})")
+    print(f"  Category: {sug['category']}" + (f" · {sug['location']}" if sug.get("location") else ""))
+    if sug["competitors"]:
+        print("  Competitors: " + ", ".join(c["name"] for c in sug["competitors"]))
+    print(f"  Questions (written by {how}):")
+    for q in sug["prompts"]:
+        print(f"    - {q}")
+    print(f"\n  Saved to {path}. Edit anything you like, then run:\n    ai-visibility check --config {path}")
+    return 0
 
 
 def cmd_init(args) -> int:
@@ -130,13 +187,14 @@ def cmd_check(args) -> int:
     results.sort(key=lambda r: key.get((r.provider, r.prompt, r.run), 0))
 
     summary = summarize(results, brand, competitors)
-    print(report.terminal(brand.name, summary, results))
+    ins = insights_mod.build(results, brand, competitors)
+    print(report.terminal(brand.name, summary, results, ins))
 
     if args.markdown:
-        Path(args.markdown).write_text(report.markdown(brand.name, summary, results), encoding="utf-8")
+        Path(args.markdown).write_text(report.markdown(brand.name, summary, results, ins), encoding="utf-8")
         print(f"  Markdown report saved to {args.markdown}")
     if args.json:
-        Path(args.json).write_text(report.to_json(brand.name, summary, results), encoding="utf-8")
+        Path(args.json).write_text(report.to_json(brand.name, summary, results, ins), encoding="utf-8")
         print(f"  JSON saved to {args.json}")
     if args.csv:
         report.to_csv(args.csv, results)
@@ -166,7 +224,23 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--force", action="store_true")
     i.set_defaults(func=cmd_init)
 
+    g = sub.add_parser("suggest", help="read a website and write the customer questions for you")
+    g.add_argument("url", help="the business website, e.g. yourbrand.com")
+    g.add_argument("-o", "--output", default="visibility.json")
+    g.add_argument("--count", type=int, default=10, help="how many questions to write")
+    g.add_argument("--city", help="city or area the business serves")
+    g.add_argument("--category", help="what the business is, e.g. dentist")
+    g.add_argument("--with", dest="with_engine", help="which engine writes the questions, e.g. ChatGPT")
+    g.add_argument("--demo", action="store_true", help="use templates only, no API key")
+    g.add_argument("--force", action="store_true")
+    g.set_defaults(func=cmd_suggest)
+
     c = sub.add_parser("check", help="ask the AI engines and score your visibility")
+    c.add_argument("--url", help="your website: questions are written for you if you give no --prompt")
+    c.add_argument("--count", type=int, default=8, help="with --url: how many questions to write")
+    c.add_argument("--city", help="with --url: city or area you serve")
+    c.add_argument("--category", help="with --url: what the business is")
+    c.add_argument("--with", dest="with_engine", help="with --url: which engine writes the questions")
     c.add_argument("-c", "--config", help="path to a config JSON file")
     c.add_argument("--brand", help="brand name (overrides config)")
     c.add_argument("--domain", help="your website domain, e.g. yourbrand.com")

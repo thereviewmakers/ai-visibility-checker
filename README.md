@@ -50,6 +50,24 @@ More people now ask an AI assistant instead of Google: *"What's the best CRM for
     YourBrand                ████░░░░░░░░░░░  30.0%
 ```
 
+## New in 0.2: questions written for you, and "Why not me?"
+
+```bash
+ai-visibility check --url yourbrand.com
+```
+
+1. **Questions written for you.** It reads your website, works out what you do and where, names likely competitors, and writes the questions real customers ask AI. Or save them to a file first and edit: `ai-visibility suggest yourbrand.com`
+2. **"Why not me?"** For every answer that skipped you, it shows which brands the AI recommended instead, which websites it relied on (review sites, directories, articles), and a short to-do list: pages to publish, listings to claim, comparisons to write.
+
+```text
+  Why not you? (not mentioned in 6 of 6 answers)
+    AI recommended instead: Reputation.com (4), Podium (4), BirdEye (3)
+
+  What to do next
+    1. Publish a clear page that answers "What is the best reputation management service for local businesses?" ...
+    2. AI recommended Reputation.com instead in 4 answers: publish an honest "You vs Reputation.com" page ...
+```
+
 ## Features
 
 - **4 AI engines out of the box:** ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google, with Google Search grounding) and Perplexity (with sources)
@@ -232,7 +250,8 @@ Want help getting your brand recommended by AI assistants? **[Try the free onlin
 ## Roadmap
 
 - [ ] Sentiment of each mention (positive / neutral / negative)
-- [ ] Auto-generate prompts from your website
+- [x] Auto-generate prompts from your website
+- [x] "Why not me?" insights and to-do list
 - [ ] HTML report with charts
 - [x] Publish to PyPI
 

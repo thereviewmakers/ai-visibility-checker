@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-visibility-checker"
-version = "0.1.2"
+version = "0.2.0"
 description = "Check whether ChatGPT, Claude, Gemini and Perplexity mention your brand. Free, open-source GEO / AI SEO tool."
 readme = "README.md"
 license = { text = "MIT" }

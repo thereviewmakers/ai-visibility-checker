@@ -8,6 +8,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 
 from .analyze import Result, Summary
+from .insights import Insights
 
 # Change these two lines to your own repo and site before publishing.
 REPO_URL = "https://github.com/thereviewmakers/ai-visibility-checker"
@@ -23,7 +24,7 @@ def _rank(r: float | None) -> str:
     return "-" if r is None else f"#{r:g}"
 
 
-def terminal(brand: str, s: Summary, results: list[Result]) -> str:
+def terminal(brand: str, s: Summary, results: list[Result], ins: Insights | None = None) -> str:
     out = []
     out.append("")
     out.append(f"  AI visibility for: {brand}")
@@ -55,6 +56,17 @@ def terminal(brand: str, s: Summary, results: list[Result]) -> str:
         out.append("  Prompts where you were never mentioned (content opportunities):")
         for q in missing:
             out.append(f"    - {q}")
+    if ins and ins.missed:
+        out.append("")
+        out.append(f"  Why not you? (not mentioned in {ins.missed} of {ins.answered} answers)")
+        if ins.instead:
+            out.append("    AI recommended instead: " + ", ".join(f"{n} ({c})" for n, c in ins.instead[:5]))
+        if ins.sources:
+            out.append("    Websites AI relied on:  " + ", ".join(f"{d} ({c})" for d, c in ins.sources[:5]))
+        out.append("")
+        out.append("  What to do next")
+        for i, a in enumerate(ins.actions, 1):
+            out.append(f"    {i}. {a}")
     errors = [r for r in results if r.error]
     if errors:
         out.append("")
@@ -65,7 +77,7 @@ def terminal(brand: str, s: Summary, results: list[Result]) -> str:
     return "\n".join(out)
 
 
-def markdown(brand: str, s: Summary, results: list[Result]) -> str:
+def markdown(brand: str, s: Summary, results: list[Result], ins: Insights | None = None) -> str:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     md = [f"# AI visibility report: {brand}", "", f"_Generated {now}. {s.answered} of {s.total} answers collected._", ""]
     md += [
@@ -89,6 +101,17 @@ def markdown(brand: str, s: Summary, results: list[Result]) -> str:
     md += ["", "## By prompt", "", "| Prompt | Score | Mentioned | Avg position |", "|---|---|---|---|"]
     for q, st in s.by_prompt.items():
         md.append(f"| {q} | {st['score']} | {st['mention_rate']}% | {_rank(st['avg_rank'])} |")
+    if ins and ins.missed:
+        md += ["", "## Why not you?", "", f"Not mentioned in **{ins.missed} of {ins.answered}** answers.", ""]
+        if ins.instead:
+            md += ["**AI recommended instead**", "", "| Brand | Answers |", "|---|---|"]
+            md += [f"| {n} | {c} |" for n, c in ins.instead]
+            md.append("")
+        if ins.sources:
+            md += ["**Websites AI relied on**", "", "| Website | Answers |", "|---|---|"]
+            md += [f"| {d} | {c} |" for d, c in ins.sources]
+            md.append("")
+        md += ["### What to do next", ""] + [f"{i}. {a}" for i, a in enumerate(ins.actions, 1)]
     md += ["", "## Answers", ""]
     for r in results:
         status = "error" if r.error else ("mentioned" if r.mentioned else "not mentioned")
@@ -106,8 +129,9 @@ def markdown(brand: str, s: Summary, results: list[Result]) -> str:
     return "\n".join(md)
 
 
-def to_json(brand: str, s: Summary, results: list[Result]) -> str:
-    return json.dumps({"brand": brand, "summary": asdict(s), "results": [asdict(r) for r in results]}, indent=2)
+def to_json(brand: str, s: Summary, results: list[Result], ins: Insights | None = None) -> str:
+    return json.dumps({"brand": brand, "summary": asdict(s), "insights": asdict(ins) if ins else None,
+                       "results": [asdict(r) for r in results]}, indent=2)
 
 
 def to_csv(path: str, results: list[Result]) -> None:
