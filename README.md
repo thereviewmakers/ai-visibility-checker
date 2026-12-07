@@ -121,7 +121,7 @@ ai-visibility check --brand "YourBrand" --domain yourbrand.com \
   "providers": [
     { "name": "ChatGPT",    "type": "openai",    "model": "gpt-4.1-mini" },
     { "name": "Claude",     "type": "anthropic", "model": "claude-opus-5-5" },
-    { "name": "Gemini",     "type": "gemini",    "model": "gemini-2.5-flash", "web_search": true },
+    { "name": "Gemini",     "type": "gemini",    "model": "gemini-flash-latest", "web_search": true },
     { "name": "Perplexity", "type": "openai",    "model": "sonar",
       "base_url": "https://api.perplexity.ai", "api_key_env": "PERPLEXITY_API_KEY" }
   ]

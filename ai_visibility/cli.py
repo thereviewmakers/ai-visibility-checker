@@ -15,7 +15,7 @@ from .providers import Provider, ProviderError, set_demo_names
 DEFAULT_PROVIDERS = [
     {"name": "ChatGPT", "type": "openai", "model": "gpt-4.1-mini"},
     {"name": "Claude", "type": "anthropic", "model": "claude-opus-5-5"},
-    {"name": "Gemini", "type": "gemini", "model": "gemini-2.5-flash", "web_search": True},
+    {"name": "Gemini", "type": "gemini", "model": "gemini-flash-latest", "web_search": True},
     {"name": "Perplexity", "type": "openai", "model": "sonar",
      "base_url": "https://api.perplexity.ai", "api_key_env": "PERPLEXITY_API_KEY"},
 ]
