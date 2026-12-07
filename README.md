@@ -68,6 +68,13 @@ More people now ask an AI assistant instead of Google: *"What's the best CRM for
 pip install "ai-visibility-checker[anthropic]"
 ```
 
+On a Mac, `pip` often isn't available or is blocked. Use [pipx](https://pipx.pypa.io) instead:
+
+```bash
+brew install pipx && pipx ensurepath
+pipx install "ai-visibility-checker[anthropic]"
+```
+
 **1. Try it with no API keys:**
 
 ```bash
