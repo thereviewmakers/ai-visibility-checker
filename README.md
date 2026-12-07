@@ -9,7 +9,7 @@ Free, open-source, and runs on your own API keys. No sign-up. By [The Review Mak
 **Not a developer? [Use the free online AI Visibility Checker →](https://thereviewmakers.com/ai-visibility-checker/)**
 
 [![CI](https://github.com/thereviewmakers/ai-visibility-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/thereviewmakers/ai-visibility-checker/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/thereviewmakers/ai-visibility-checker/blob/main/LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
@@ -223,7 +223,7 @@ Want help getting your brand recommended by AI assistants? **[Try the free onlin
 - [ ] HTML report with charts
 - [x] Publish to PyPI
 
-Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/thereviewmakers/ai-visibility-checker/blob/main/CONTRIBUTING.md).
 
 ## Development
 
@@ -236,6 +236,6 @@ python -m ai_visibility.cli check -c examples/visibility.example.json --demo
 
 ## License
 
-[MIT](LICENSE). Free for personal and commercial use.
+[MIT](https://github.com/thereviewmakers/ai-visibility-checker/blob/main/LICENSE). Free for personal and commercial use.
 
 If this tool helped you, please **star the repo**. It helps others find it.
