@@ -105,8 +105,8 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int = 180, retri
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(2 ** attempt * 2)
                 continue
-            if e.code in (401, 403):
-                raise ProviderError(f"authentication failed ({e.code}) - check your API key") from None
+            if e.code in (401, 403) or "API_KEY_INVALID" in detail or "invalid_api_key" in detail:
+                raise ProviderError("API key not valid - check the key you set (it may be a placeholder or have a typo)") from None
             raise ProviderError(f"HTTP {e.code}: {detail}") from None
         except urllib.error.URLError as e:
             if attempt < retries:

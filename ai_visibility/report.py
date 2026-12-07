@@ -29,6 +29,13 @@ def terminal(brand: str, s: Summary, results: list[Result]) -> str:
     out.append(f"  AI visibility for: {brand}")
     out.append(f"  {s.answered}/{s.total} answers collected")
     out.append("")
+    if s.answered == 0:
+        out.append("  No answers were collected, so there is no score yet. See the errors below.")
+        out.append("")
+        for r in {(r.provider, r.error) for r in results if r.error}:
+            out.append(f"    - {r[0]}: {r[1]}")
+        out.append("")
+        return "\n".join(out)
     out.append(f"  Visibility score  {_bar(s.visibility_score)} {s.visibility_score:5.1f} / 100")
     out.append(f"  Mentioned in      {_bar(s.mention_rate)} {s.mention_rate:5.1f} %")
     out.append(f"  Site cited in     {_bar(s.citation_rate)} {s.citation_rate:5.1f} %")
