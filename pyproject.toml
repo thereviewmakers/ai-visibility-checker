@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-visibility-checker"
+version = "0.1.0"
+description = "Check whether ChatGPT, Claude, Gemini and Perplexity mention your brand. Free, open-source GEO / AI SEO tool."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ai-visibility", "geo", "generative-engine-optimization", "ai-seo", "llm-seo", "brand-monitoring", "chatgpt", "perplexity", "gemini", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic"]
+
+[project.urls]
+Homepage = "https://thereviewmakers.com"
+Repository = "https://github.com/thereviewmakers/ai-visibility-checker"
+Issues = "https://github.com/thereviewmakers/ai-visibility-checker/issues"
+
+[project.scripts]
+ai-visibility = "ai_visibility.cli:main"
+
+[tool.setuptools]
+packages = ["ai_visibility"]

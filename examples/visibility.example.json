@@ -1,0 +1,49 @@
+{
+  "brand": {
+    "name": "YourBrand",
+    "aliases": [
+      "Your Brand"
+    ],
+    "domain": "yourbrand.com"
+  },
+  "competitors": [
+    {
+      "name": "CompetitorOne",
+      "domain": "competitorone.com"
+    },
+    {
+      "name": "CompetitorTwo"
+    }
+  ],
+  "prompts": [
+    "What are the best AI visibility tools?",
+    "How can I check if ChatGPT recommends my brand?",
+    "What is a good alternative to CompetitorOne?",
+    "Which tools track brand mentions in Perplexity and Gemini?"
+  ],
+  "providers": [
+    {
+      "name": "ChatGPT",
+      "type": "openai",
+      "model": "gpt-4.1-mini"
+    },
+    {
+      "name": "Claude",
+      "type": "anthropic",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "name": "Gemini",
+      "type": "gemini",
+      "model": "gemini-2.5-flash",
+      "web_search": true
+    },
+    {
+      "name": "Perplexity",
+      "type": "openai",
+      "model": "sonar",
+      "base_url": "https://api.perplexity.ai",
+      "api_key_env": "PERPLEXITY_API_KEY"
+    }
+  ]
+}
