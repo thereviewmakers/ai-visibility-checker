@@ -65,7 +65,7 @@ More people now ask an AI assistant instead of Google: *"What's the best CRM for
 > Prefer not to install anything? Run a check in your browser with the **[free online version](https://thereviewmakers.com/ai-visibility-checker/)**.
 
 ```bash
-pip install "ai-visibility-checker[anthropic] @ git+https://github.com/thereviewmakers/ai-visibility-checker"
+pip install "ai-visibility-checker[anthropic]"
 ```
 
 **1. Try it with no API keys:**
@@ -181,7 +181,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - run: pip install "ai-visibility-checker[anthropic] @ git+https://github.com/thereviewmakers/ai-visibility-checker"
+      - run: pip install "ai-visibility-checker[anthropic]"
       - run: ai-visibility check -c visibility.json --runs 3 --md report.md --min-score 40
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -221,7 +221,7 @@ Want help getting your brand recommended by AI assistants? **[Try the free onlin
 - [ ] Sentiment of each mention (positive / neutral / negative)
 - [ ] Auto-generate prompts from your website
 - [ ] HTML report with charts
-- [ ] Publish to PyPI
+- [x] Publish to PyPI
 
 Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
