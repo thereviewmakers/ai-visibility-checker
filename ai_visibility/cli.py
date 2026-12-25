@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import __version__, report
 from .analyze import Entity, Result, analyze, summarize
+from .crawlers import cmd_crawlers
 from .keys import cmd_setup, load_saved_keys
 from .providers import Provider, ProviderError, set_demo_names
 from . import insights as insights_mod
@@ -234,6 +235,12 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--demo", action="store_true", help="use templates only, no API key")
     g.add_argument("--force", action="store_true")
     g.set_defaults(func=cmd_suggest)
+
+    w = sub.add_parser("crawlers", help="check whether AI crawlers may read your site (free, no API key)")
+    w.add_argument("site", help="the website, e.g. yourbrand.com")
+    w.add_argument("--json", action="store_true", help="print the result as JSON")
+    w.add_argument("--strict", action="store_true", help="exit with code 1 if any AI crawler is blocked (for CI)")
+    w.set_defaults(func=cmd_crawlers)
 
     c = sub.add_parser("check", help="ask the AI engines and score your visibility")
     c.add_argument("--url", help="your website: questions are written for you if you give no --prompt")

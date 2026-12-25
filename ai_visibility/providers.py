@@ -17,7 +17,9 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-USER_AGENT = "ai-visibility-checker/0.1"
+from . import __version__
+
+USER_AGENT = f"ai-visibility-checker/{__version__}"
 
 
 class ProviderError(Exception):

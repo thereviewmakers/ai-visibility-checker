@@ -74,6 +74,38 @@ ai-visibility check --url yourbrand.com
     2. AI recommended Reputation.com instead in 4 answers: publish an honest "You vs Reputation.com" page ...
 ```
 
+## Free check: can AI crawlers read your site?
+
+```bash
+ai-visibility crawlers yourbrand.com
+```
+
+No API key needed. It reads your public `robots.txt` and shows whether the crawlers behind ChatGPT, Claude, Perplexity and Google may open your homepage, and what each one is used for. It also looks for `llms.txt`, which is optional. It can't see firewall or CDN rules, which can block bots separately.
+
+### Run it as a GitHub Action
+
+```yaml
+- uses: thereviewmakers/ai-visibility-checker@v0.3.0
+  with:
+    site: yourbrand.com
+    strict: "true"   # optional: fail the job if an AI crawler is blocked
+```
+
+## Use it in your own Python code
+
+```python
+from ai_visibility.crawlers import audit, is_allowed
+
+result = audit("yourbrand.com")
+blocked = [b["bot"] for b in result["bots"] if b["allowed"] is False]
+print(blocked)
+
+# Test a robots.txt before you publish it
+print(is_allowed("User-agent: GPTBot\nDisallow: /", "GPTBot"))  # False
+```
+
+`allowed` is `True`, `False`, or `None` when the site's `robots.txt` could not be read.
+
 ## Features
 
 - **4 AI engines out of the box:** ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google, with Google Search grounding) and Perplexity (with sources)
@@ -195,6 +227,7 @@ The **visibility score** is the average across all answers. **Share of voice** i
 ## All options
 
 ```text
+ai-visibility crawlers SITE [--json] [--strict]
 ai-visibility suggest URL [-o FILE] [--count N] [--city CITY] [--category WHAT]
 ai-visibility check [-c CONFIG] [--url URL] [--brand NAME] [--domain DOMAIN]
                     [--competitor NAME ...] [--prompt TEXT ...] [--only ENGINE ...]
